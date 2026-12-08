@@ -11,16 +11,20 @@ A análise exploratória de dados foi conduzida seguindo as etapas:
 1. **Coleta e Preparação de Dados:** Criado uma pasta utilizando o S3 Bucket para carregar o arquivo e foi criada uma tabela no AWS Athena.
 2.  **Análise Descritiva:** Utilizando SQL para exploração e análise, pude desvendar insights sobre o comportamento dos clientes e identificar oportunidades estratégicas.
 
-## Principais Descobertas:
+## Principais Descobertas
 
+- 27% dos clientes ganham menos de $40K por ano, e essa faixa concentra 31% do valor transacionado entre quem informou a renda.
+- 96% da base usa o cartão Blue.
+- O cartão Silver tem limite 3 vezes maior que o Blue, mas o gasto médio é só 2% maior.
 
-- Perfil Dominante: A maior parte da nossa base de clientes (27,3%) e do volume de transações (aproximadamente 38%) concentra-se na faixa salarial de "menos que $40K".
+## Recomendação
 
+Não fazer um upgrade em massa. Testar a oferta do Silver em parte dos 320 clientes Blue com limite e número de transações acima da média, comparando com um grupo de controle.
 
-- Disparidade de Cartões: Clientes com cartão Blue representam 86,9% da base, enquanto cartões Silver, apesar de terem um limite de crédito 3x maior, apresentam uma média de valor de transações surpreendentemente próxima à dos cartões Blue.
+## Limitações
 
-
-- Potencial Oculto: Mesmo com limites menores, clientes da faixa "menos que $40K" com cartão Blue demonstram um valor médio de gastos significativo, muitas vezes superando outras faixas salariais.
+- A base não tem histórico no tempo, então não explica a causa da queda de 23% na receita.
+- A análise mostra associação, não causa, e não houve teste estatístico.
 
 ## Estrutura do Projeto
 
@@ -30,10 +34,3 @@ O repositório está organizado da seguinte forma:
 *   `credito.csv`: Arquivo utilizado nas consultas
 *   `Imagens`: Print das consultas realizadas
 *   `README.md`: Este arquivo, com a descrição detalhada do projeto.
-
-## Solução Proposta:
-
-Identificamos uma oportunidade clara para reverter a queda de receita: promover um upgrade de cartão para clientes Blue qualificados para o cartão Silver. Esta estratégia visa capitalizar o potencial de clientes que já demonstram alto engajamento e valor de transações, mesmo com limites mais baixos. Encontramos 380 clientes com cartão Blue que já possuem limite de crédito e número de transações acima da média, tornando-os ideais para essa iniciativa.
-
-Essa abordagem direcionada pode não apenas aumentar o valor médio das transações por cliente, mas também fortalecer o relacionamento e a lealdade com a base de clientes existente.
-
